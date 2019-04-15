@@ -30,32 +30,29 @@ CSS can be added to HTML elements in **3 ways**:
 
 > **Inline** - by using the style attribute in HTML elements.
 ```
-<h1 style="color:blue;">This is a Blue Heading</h1>
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<!-- inline CSS -->
+<h2 style="color:blue;">This Heading got its style from inline css</h2>
+</body>
+</html>
 ````
 
 > **Internal** - by using a `<style>` element in the` <head>` section.
 ```
-
 <!DOCTYPE html>
 <html>
 <head>
+	<!-- Internal CSS using Style tag -->
 <style>
      body {background-color: powderblue;}
-     h1   {color: blue;}
-     p    {color: red;}
 </style>
-
-<!-- or Importing withing <style> -->
-<style type="text/css">
-     @import url("css/styles.css");
-</style>
-
 </head>
 <body>
-
-<h1>This is a heading</h1>
-<p>This is a paragraph.</p>
-
+	<p> The body is getting its background color from internal css</p>
 </body>
 </html>
 ````
@@ -66,106 +63,77 @@ CSS can be added to HTML elements in **3 ways**:
 <!DOCTYPE html>
 <html>
 <head>
-  <link rel="stylesheet" href="styles.css">
+<!-- External CSS - Importing withing <style> -->
+<style type="text/css">
+     @import url("css/style1.css");
+</style>
+
+<!-- External CSS using link and href -->
+<link rel="stylesheet" href="css/style2.css">
+
+</head>
+<body>
+<h1>This Heading is using imported external css</h1>
+<p>This paragraph is using linked external css</p>
+</body>
+</html>
+````
+Here is how the "style1.css" looks:
+```
+
+h1{
+	color: green;
+}
+
+````
+Here is how the "style2.css" looks:
+```
+p{
+	color: red;
+}
+````
+
+> Exercise: 
+*  Display the list items as inline elements.
+```
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+</style>
 </head>
 <body>
 
-<h1>I am a Heading in blue</h1>
-<p>I am a regular paragraph.</p>
-<p id="info"> I have coloured background.</p>
-<p class="blueFont" > I should be in red </p>
+<h1>This is a Heading</h1>
+
+<ul>
+  <li>Apple</li>
+  <li>Orange</li>
+  <li>Pear</li>
+</ul>
+
 </body>
 </html>
 ````
-Here is how the "styles.css" looks:
-```
-
-h1 {
-    color: blue;
-}
-
-.blueFont{
-color: red;
-}
-
-#info{
-background-color: yellow;
-}
-
-````
-
-
-> Exercise: 
-*  Different Selectors in CSS
+*  Set the background color of <input> elements that are in focus (clicked or active), to "lightblue".
 ```
 <!DOCTYPE html>
 <html>
-   <head>
-      <title>This is the title</title>
-      <style>
-      [placeholder]{   // changes the input fields css  // attribute selector- type #1 ([])
-      	color:blue;
-      	padding: 1rem;
-      }
-      ::placeholder{
-      	color : red;             //changes the placeholder's css // attribute selector- type #2 (::)
-      	padding:;
-      }
-      #submit:hover{
-      	font-size: 20px;	//pseudo Class (:)
-      }
+<head>
+<style>
 
-
-  </style>
-   </head>	
-   <body>
-      <h1>This is a heading</h1>
-      <p placeholder="kuch b">Content goes here.....</p>
-      
-      <input placeholder="1st">
-      <input >
-      <input placeholder="2nd">
-      <input placeholder="3rd">
-      <input>
-      <input />
-      <input type="text" />
-      <input type="submit" id="submit" value="Click me!"/>
-
-   </body>	
-</html>
-````
-
-* For typing text 👍 
-```
-<!DOCTYPE html>
-<html>
+</style>
+</head>
 <body>
 
-<h1> Challenge Accepted?</h1>
-
-<button onclick="typeWriter()">Yes</button>      
-
-
-<p id="demo"></p>
-
-<script>
-var i = 0;
-var txt = 'Hey, Come on! Show me if you can type faster than me :-)';
-var speed = 60;
-
-
-function typeWriter() {
-  if (i < txt.length) {
-    document.getElementById("demo").innerHTML += txt.charAt(i);
-    i++;
-    setTimeout(typeWriter, speed);
-  }
-}
-
-</script>
+<form action="/action_page.php" method="get">
+  First name: <input type="text" name="fname"><br>
+  Last name: <input type="text" name="lname"><br>
+  <input type="submit" value="Submit">
+</form>
 
 </body>
 </html>
 
 ````
-
